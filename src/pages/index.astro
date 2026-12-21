@@ -34,7 +34,14 @@ const posts = (await getCollection('blog')).sort(
 
 const ODDITY_SLUG = 'oddities';
 const newsPosts = posts.filter((post) => post.data.category !== ODDITY_SLUG);
-const featuredSlides = newsPosts.filter((post) => post.data.featured !== false).slice(0, 5);
+// Keep original publication dates while resurfacing newly updated featured news.
+const featuredSlides = newsPosts
+	.filter((post) => post.data.featured !== false)
+	.sort((a, b) =>
+		Math.max(b.data.pubDate.valueOf(), b.data.updatedDate?.valueOf() ?? 0) -
+		Math.max(a.data.pubDate.valueOf(), a.data.updatedDate?.valueOf() ?? 0),
+	)
+	.slice(0, 5);
 const rest = newsPosts;
 
 const oddityPool = posts
