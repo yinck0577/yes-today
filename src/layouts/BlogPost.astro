@@ -11,7 +11,7 @@ import { getCategoryName, SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'] & { currentId?: string };
 
-const { title, description, keywords, pubDate, updatedDate, heroImage, category, currentId, video, audio } =
+const { title, description, keywords, pubDate, updatedDate, heroImage, heroImageAlt, category, currentId, video, audio } =
 	Astro.props;
 const hasAudio = Boolean(audio?.enabled && audio?.url);
 
@@ -565,7 +565,7 @@ const articleLD = {
 		<main>
 			<article>
 				<div class="hero-image">
-					{heroImage && <img width={1020} height={510} src={heroImage} alt={title} />}
+					{heroImage && <img width={1020} height={510} src={heroImage} alt={heroImageAlt ?? title} />}
 				</div>
 				<div class="prose">
 					<div class="title">
