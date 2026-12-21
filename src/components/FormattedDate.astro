@@ -4,7 +4,14 @@ interface Props {
 }
 
 const { date } = Astro.props;
-const formatted = `${date.getFullYear()} 年 ${date.getMonth() + 1} 月 ${date.getDate()} 日`;
+const parts = new Intl.DateTimeFormat('en-US', {
+	timeZone: 'Asia/Taipei',
+	year: 'numeric',
+	month: 'numeric',
+	day: 'numeric',
+}).formatToParts(date);
+const part = (type: 'year' | 'month' | 'day') => parts.find((p) => p.type === type)?.value;
+const formatted = `${part('year')} 年 ${part('month')} 月 ${part('day')} 日`;
 ---
 
 <time datetime={date.toISOString()}>
