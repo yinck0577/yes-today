@@ -11,7 +11,7 @@ import { getCategoryName, SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'] & { currentId?: string };
 
-const { title, description, keywords, pubDate, updatedDate, heroImage, heroImageAlt, category, currentId, video, audio } =
+const { title, seoTitle, description, keywords, pubDate, updatedDate, heroImage, heroImageAlt, category, currentId, video, audio } =
 	Astro.props;
 const hasAudio = Boolean(audio?.enabled && audio?.url);
 
@@ -66,7 +66,7 @@ const articleLD = {
 
 <html lang="zh-Hant">
 	<head>
-		<BaseHead title={title} description={description} keywords={keywords} image={heroImage} type="article" />
+		<BaseHead title={seoTitle ?? title} description={description} keywords={keywords} image={heroImage} type="article" />
 		<script type="application/ld+json" set:html={JSON.stringify(articleLD)} />
 		<style>
 			#reading-progress-bar {

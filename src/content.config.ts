@@ -8,6 +8,7 @@ const blog = defineCollection({
 	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
+		seoTitle: z.string().optional(),
 		description: z.string(),
 		keywords: z.array(z.string()).optional(),
 		// Transform string to Date object
